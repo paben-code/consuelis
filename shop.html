@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda — Consuelis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="announce-bar">
+  ✨ Envío gratis en pedidos mayores a <strong>$50</strong> · Código <strong>CONSUELIS15</strong> = 15% off
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Con<span>suelis</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="shop.html" class="active">Tienda</a></li>
+        <li><a href="shop.html?cat=lips">Labios</a></li>
+        <li><a href="shop.html?cat=eyes">Ojos</a></li>
+        <li><a href="shop.html?cat=face">Rostro</a></li>
+        <li><a href="shop.html?cat=skincare">Skincare</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-btn" onclick="openCartDrawer()">🛍️ Carrito<span class="cart-count">0</span></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- SHOP HERO -->
+<div class="shop-hero">
+  <div class="container text-center">
+    <span class="label">Todos los productos</span>
+    <h1 style="margin-top:12px;font-size:clamp(1.8rem,3vw,2.6rem)">Nuestra <em style="font-style:italic;color:var(--primary)">colección</em> completa</h1>
+    <p style="max-width:520px;margin:12px auto 0">Descubre cada producto de Consuelis. Filtrado por categoría, precio o tipo de acabado.</p>
+  </div>
+</div>
+
+<!-- FILTER CHIPS -->
+<div class="container section-sm">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:16px">
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-chip active" data-cat="all">Todos</button>
+      <button class="filter-chip" data-cat="lips">💄 Labios</button>
+      <button class="filter-chip" data-cat="eyes">👁️ Ojos</button>
+      <button class="filter-chip" data-cat="face">✨ Rostro</button>
+      <button class="filter-chip" data-cat="skincare">💎 Skincare</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="font-size:.82rem;color:var(--text-muted)" id="product-count">12 productos</span>
+      <select style="padding:8px 14px;border:1.5px solid var(--border);border-radius:var(--radius-full);font-family:var(--font-sans);font-size:.82rem;color:var(--text);background:var(--white);cursor:pointer" onchange="sortProducts(this.value)">
+        <option value="default">Ordenar por</option>
+        <option value="price-asc">Precio: menor a mayor</option>
+        <option value="price-desc">Precio: mayor a menor</option>
+        <option value="rating">Mejor valorados</option>
+        <option value="reviews">Más reseñas</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- PRODUCTS GRID -->
+  <div class="products-grid products-grid-4" id="products-grid"></div>
+
+  <!-- LOAD MORE -->
+  <div class="text-center" style="margin-top:48px">
+    <button class="btn btn-outline btn-lg" onclick="showToast('Mostrando todos los productos 🎉')">
+      Ver más productos
+    </button>
+  </div>
+</div>
+
+<!-- PROMO BANNER -->
+<section style="background:var(--primary-light);padding:64px 0;margin-top:48px">
+  <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center">
+    <div>
+      <span class="label">Oferta especial</span>
+      <h2 style="margin:12px 0">Colección Starter Kit<br><em style="font-style:italic;color:var(--primary)">Todo lo que necesitas</em></h2>
+      <p style="margin-bottom:28px">Nuestros 4 productos más amados en un kit con 20% de descuento. Perfecto para comenzar tu rutina Consuelis.</p>
+      <button class="btn btn-primary btn-lg" onclick="addToCart(1);addToCart(2);addToCart(4);addToCart(7);showToast('¡Kit agregado al carrito! 🎉')">
+        Agregar kit completo — $120
+      </button>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;font-size:3.5rem;flex-wrap:wrap">
+      <span>💄</span><span>✨</span><span>🎨</span><span>💎</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Con<span style="color:var(--primary)">suelis</span></a>
+        <p>Maquillaje de alta calidad formulado con ingredientes naturales.</p>
+        <div class="footer-social">
+          <div class="social-btn">📷</div><div class="social-btn">🎵</div>
+          <div class="social-btn">📘</div><div class="social-btn">📌</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Tienda</h4>
+        <ul>
+          <li><a href="shop.html">Todos los productos</a></li>
+          <li><a href="shop.html?cat=lips">Labios</a></li>
+          <li><a href="shop.html?cat=eyes">Ojos</a></li>
+          <li><a href="shop.html?cat=face">Rostro</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ayuda</h4>
+        <ul>
+          <li><a href="#">Seguimiento</a></li>
+          <li><a href="#">Devoluciones</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#">Nuestra historia</a></li>
+          <li><a href="#">Sustentabilidad</a></li>
+          <li><a href="#">Prensa</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Consuelis. Todos los derechos reservados.</p>
+      <div class="footer-payments">
+        <span class="payment-badge">VISA</span>
+        <span class="payment-badge">MC</span>
+        <span class="payment-badge">PayPal</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer-header">
+    <h3>🛍️ Mi Carrito</h3>
+    <button class="cart-close-btn" onclick="closeCartDrawer()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-drawer-items"></div>
+  <div class="cart-footer">
+    <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal-val">$0.00</strong></div>
+    <div class="cart-total"><span>Total</span><span id="cart-total-val">$0.00</span></div>
+    <a href="checkout.html" class="btn btn-primary cart-checkout-btn btn-lg" style="justify-content:center">Ir al pago →</a>
+    <a href="cart.html" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin-top:10px">Ver carrito completo</a>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  let currentFilter = 'all';
+  let currentSort = 'default';
+
+  function sortProducts(val) {
+    currentSort = val;
+    applyRender();
+  }
+
+  function applyRender() {
+    let list = currentFilter === 'all' ? [...PRODUCTS] : PRODUCTS.filter(p => p.cat === currentFilter);
+    if (currentSort === 'price-asc') list.sort((a,b) => a.price - b.price);
+    if (currentSort === 'price-desc') list.sort((a,b) => b.price - a.price);
+    if (currentSort === 'rating') list.sort((a,b) => b.rating - a.rating);
+    if (currentSort === 'reviews') list.sort((a,b) => b.reviews - a.reviews);
+
+    document.getElementById('product-count').textContent = `${list.length} productos`;
+    const grid = document.getElementById('products-grid');
+    grid.innerHTML = list.map(p => `
+      <div class="product-card">
+        <div class="product-img">
+          ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : `<span class="emoji">${p.emoji}</span>`}
+          <div class="product-img-overlay">
+            <button class="product-overlay-btn" onclick="addToCart(${p.id})">+ Carrito</button>
+            <a href="product.html?id=${p.id}" class="product-overlay-btn">Ver</a>
+          </div>
+          <div class="product-tags">
+            ${p.badge ? `<span class="badge ${p.badge==='Sale'?'badge-gold':'badge-rose'}">${p.badge}</span>` : ''}
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">${p.brand}</div>
+          <div class="product-name"><a href="product.html?id=${p.id}">${p.name}</a></div>
+          <div class="product-rating">
+            <span class="stars">${'★'.repeat(Math.floor(p.rating))}</span>
+            <span class="rating-count">(${p.reviews})</span>
+          </div>
+          <div class="product-price">
+            <div>
+              <span class="price-current">$${p.price}</span>
+              ${p.orig ? `<span class="price-original">$${p.orig}</span>` : ''}
+            </div>
+            <button class="add-to-cart-btn" onclick="addToCart(${p.id})">+ Agregar</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Read URL param
+    const cat = new URLSearchParams(location.search).get('cat');
+    if (cat) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.cat === cat);
+      });
+    }
+    applyRender();
+
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentFilter = chip.dataset.cat;
+        applyRender();
+      });
+    });
+  });
+</script>
+</body>
+</html>

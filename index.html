@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consuelis — Maquillaje Profesional</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ANNOUNCE BAR -->
+<div class="announce-bar">
+  ✨ Envío gratis en pedidos mayores a <strong>$50</strong> · Usa el código <strong>CONSUELIS15</strong> para 15% de descuento
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Con<span>suelis</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Inicio</a></li>
+        <li><a href="shop.html">Tienda</a></li>
+        <li><a href="shop.html?cat=lips">Labios</a></li>
+        <li><a href="shop.html?cat=eyes">Ojos</a></li>
+        <li><a href="shop.html?cat=face">Rostro</a></li>
+        <li><a href="shop.html?cat=skincare">Skincare</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="shop.html" class="btn btn-outline btn-sm" style="display:none;display:inline-flex">Explorar</a>
+        <button class="cart-btn" onclick="openCartDrawer()">
+          🛍️ Carrito
+          <span class="cart-count">0</span>
+        </button>
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-label">
+          <span class="label">✦ Nueva Colección Primavera 2026</span>
+        </div>
+        <h1 class="hero-title">
+          Belleza que<br><em>te define,</em><br>a ti.
+        </h1>
+        <p class="hero-subtitle">
+          Maquillaje de alta pigmentación con ingredientes naturales. Formulado para realzar tu belleza auténtica con colores que duran todo el día.
+        </p>
+        <div class="hero-actions">
+          <a href="shop.html" class="btn btn-primary btn-lg">Explorar colección</a>
+          <a href="shop.html?cat=skincare" class="btn btn-outline btn-lg">Skincare</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">50K+</div>
+            <div class="stat-label">Clientas felices</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">4.9★</div>
+            <div class="stat-label">Calificación promedio</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Cruelty-free</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-img-wrap" style="background:linear-gradient(145deg,#f8cfc8,#e8a09a);padding:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px">
+          <!-- Product card mockup -->
+          <div style="background:rgba(255,255,255,.85);border-radius:16px;padding:20px;width:100%;max-width:260px;backdrop-filter:blur(8px);box-shadow:0 8px 32px rgba(60,20,15,.15)">
+            <div style="width:80px;height:80px;border-radius:12px;overflow:hidden;margin:0 auto 12px;box-shadow:0 4px 12px rgba(60,20,15,.2)"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=160&h=160&fit=crop&auto=format&q=80" alt="Velvet Lip Rouge" style="width:100%;height:100%;object-fit:cover"></div>
+            <div style="font-size:.7rem;color:#A06560;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">Consuelis</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#1E1512;margin-bottom:8px">Velvet Lip Rouge</div>
+            <div style="color:#C9A96E;font-size:.85rem;margin-bottom:10px">★★★★★ <span style="color:#8B7B74;font-size:.75rem">(312)</span></div>
+            <div style="display:flex;gap:6px;margin-bottom:14px">
+              <span style="width:18px;height:18px;border-radius:50%;background:#C4847A;display:inline-block;border:2px solid #1E1512"></span>
+              <span style="width:18px;height:18px;border-radius:50%;background:#8B1A1A;display:inline-block"></span>
+              <span style="width:18px;height:18px;border-radius:50%;background:#D4698A;display:inline-block"></span>
+              <span style="width:18px;height:18px;border-radius:50%;background:#E8A080;display:inline-block"></span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="font-weight:700;color:#1E1512;font-size:1rem">$28 <del style="font-size:.78rem;color:#8B7B74;font-weight:400">$38</del></span>
+              <button onclick="addToCart(1)" style="background:#C4847A;color:white;border:none;padding:7px 14px;border-radius:20px;font-size:.75rem;font-weight:600;cursor:pointer;font-family:Inter,sans-serif">+ Carrito</button>
+            </div>
+          </div>
+          <!-- Second mini card -->
+          <div style="background:rgba(255,255,255,.7);border-radius:12px;padding:14px;width:100%;max-width:260px;display:flex;align-items:center;gap:12px;backdrop-filter:blur(8px)">
+            <div style="width:44px;height:44px;border-radius:8px;overflow:hidden;flex-shrink:0"><img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=88&h=88&fit=crop&auto=format&q=80" alt="Foundation" style="width:100%;height:100%;object-fit:cover"></div>
+            <div>
+              <div style="font-family:'Playfair Display',serif;font-size:.9rem;font-weight:600;color:#1E1512">Glow Serum Foundation</div>
+              <div style="font-size:.75rem;color:#C4847A;margin-top:2px">★★★★★ · $45</div>
+            </div>
+            <button onclick="addToCart(2)" style="background:#1E1512;color:white;border:none;padding:7px 10px;border-radius:20px;font-size:.7rem;cursor:pointer;font-family:Inter,sans-serif;white-space:nowrap">+ Add</button>
+          </div>
+        </div>
+        <div class="hero-badge-float">
+          <div style="width:36px;height:36px;border-radius:8px;overflow:hidden;flex-shrink:0">
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=72&h=72&fit=crop&auto=format&q=80" alt="Best Seller" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div>
+            <strong>Más vendido</strong>
+            <span>Velvet Lip Rouge</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item">Cruelty Free</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Ingredientes Naturales</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Alta Pigmentación</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Larga Duración 16H</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Dermatológicamente Probado</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Vegan Friendly</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Sin Parabenos</span><span class="marquee-dot">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Cruelty Free</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Ingredientes Naturales</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Alta Pigmentación</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Larga Duración 16H</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Dermatológicamente Probado</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Vegan Friendly</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Sin Parabenos</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="container">
+    <div class="text-center">
+      <span class="label">Explorar por categoría</span>
+      <h2 style="margin-top:12px">Encuentra tu look<br><em style="font-style:italic;color:var(--primary)">perfecto</em></h2>
+    </div>
+    <div class="categories-grid">
+      <a href="shop.html?cat=lips" class="cat-card">
+        <div class="cat-bg" style="background-image:url('https://images.unsplash.com/photo-1551218372-a8789b81b253?w=400&h=500&fit=crop&auto=format&q=80');background-size:cover;background-position:center"></div>
+        <div class="cat-info">
+          <h3>Labios</h3>
+          <span>Labiales, gloss, liner</span>
+        </div>
+      </a>
+      <a href="shop.html?cat=eyes" class="cat-card">
+        <div class="cat-bg" style="background-image:url('https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=400&h=500&fit=crop&auto=format&q=80');background-size:cover;background-position:center"></div>
+        <div class="cat-info">
+          <h3>Ojos</h3>
+          <span>Sombras, delineadores, máscaras</span>
+        </div>
+      </a>
+      <a href="shop.html?cat=face" class="cat-card">
+        <div class="cat-bg" style="background-image:url('https://images.unsplash.com/photo-1526413232644-8a40f03cc03b?w=400&h=500&fit=crop&auto=format&q=80');background-size:cover;background-position:center top"></div>
+        <div class="cat-info">
+          <h3>Rostro</h3>
+          <span>Bases, blush, contour</span>
+        </div>
+      </a>
+      <a href="shop.html?cat=skincare" class="cat-card">
+        <div class="cat-bg" style="background-image:url('https://images.unsplash.com/photo-1576426863848-c21f53c60b19?w=400&h=500&fit=crop&auto=format&q=80');background-size:cover;background-position:center"></div>
+        <div class="cat-info">
+          <h3>Skincare</h3>
+          <span>Serums, hidratantes, primers</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BEST SELLERS -->
+<section class="section">
+  <div class="container">
+    <div class="products-header">
+      <div>
+        <span class="label">Más populares</span>
+        <h2 style="margin-top:8px">Best Sellers</h2>
+      </div>
+      <a href="shop.html" class="btn btn-outline">Ver todo →</a>
+    </div>
+    <div class="products-grid" id="home-products">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT / BRAND -->
+<section class="section">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-visual">
+        <div class="about-img-main" style="background:none;overflow:hidden;padding:0">
+          <img src="https://images.unsplash.com/photo-1503236823255-94609f598e71?w=500&h=625&fit=crop&auto=format&q=80" alt="Consuelis modelo" style="width:100%;height:100%;object-fit:cover;display:block">
+        </div>
+        <div class="about-img-secondary" style="background:none;overflow:hidden;padding:0">
+          <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=300&h=300&fit=crop&auto=format&q=80" alt="Maquillaje Consuelis" style="width:100%;height:100%;object-fit:cover;display:block">
+        </div>
+      </div>
+      <div class="about-content">
+        <span class="label">Nuestra historia</span>
+        <h2 style="margin-top:12px">Maquillaje con propósito y <em style="font-style:italic;color:var(--primary)">alma</em></h2>
+        <p>
+          Consuelis nació de la convicción de que la belleza no se impone, se expresa. Cada producto es desarrollado por formuladores especializados usando ingredientes naturales cuidadosamente seleccionados.
+        </p>
+        <p>
+          Somos 100% cruelty-free, veganos y comprometidos con el medio ambiente. Cada empaque está fabricado con materiales reciclables y nuestras fórmulas están libres de parabenos, sulfatos y toxinas.
+        </p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon">🌿</div>
+            <div class="about-feature-text">
+              <strong>Fórmulas naturales certificadas</strong>
+              <span>Ingredientes botánicos de origen sostenible</span>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🐰</div>
+            <div class="about-feature-text">
+              <strong>100% Cruelty-Free & Vegano</strong>
+              <span>Sin pruebas en animales, sin ingredientes animales</span>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🔬</div>
+            <div class="about-feature-text">
+              <strong>Dermatológicamente probado</strong>
+              <span>Seguro para pieles sensibles y todo tipo de piel</span>
+            </div>
+          </div>
+        </div>
+        <a href="shop.html" class="btn btn-primary">Descubrir la colección</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" style="background:var(--bg-soft)">
+  <div class="container text-center">
+    <span class="label">Tan fácil como 1-2-3</span>
+    <h2 style="margin-top:12px">Empieza tu rutina <em style="font-style:italic;color:var(--primary)">Consuelis</em></h2>
+    <p style="max-width:520px;margin:12px auto 40px">En tres simples pasos tendrás el look que siempre quisiste.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px;position:relative">
+      <!-- connecting line -->
+      <div style="position:absolute;top:32px;left:calc(16.66% + 12px);right:calc(16.66% + 12px);height:2px;background:linear-gradient(90deg,var(--primary-light),var(--primary),var(--primary-light));z-index:0;display:none" class="step-line"></div>
+      <div style="position:relative;z-index:1">
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin:0 auto 20px">1</div>
+        <div style="font-size:2rem;margin-bottom:12px">🔍</div>
+        <h3 style="margin-bottom:8px">Descubre tu tono</h3>
+        <p style="font-size:.88rem">Usa nuestra guía de tonos para encontrar la combinación perfecta para tu tipo de piel.</p>
+      </div>
+      <div style="position:relative;z-index:1">
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin:0 auto 20px">2</div>
+        <div style="font-size:2rem;margin-bottom:12px">🛍️</div>
+        <h3 style="margin-bottom:8px">Crea tu kit</h3>
+        <p style="font-size:.88rem">Combina productos para armar tu rutina ideal. Desde el primer paso hasta el toque final.</p>
+      </div>
+      <div style="position:relative;z-index:1">
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin:0 auto 20px">3</div>
+        <div style="font-size:2rem;margin-bottom:12px">✨</div>
+        <h3 style="margin-bottom:8px">Brilla cada día</h3>
+        <p style="font-size:.88rem">Fórmulas que duran hasta 16h. Luce impecable desde el amanecer hasta la última cita.</p>
+      </div>
+    </div>
+    <div style="margin-top:40px">
+      <a href="shop.html" class="btn btn-primary btn-lg">Comenzar ahora</a>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="section benefits-section">
+  <div class="container text-center">
+    <span class="label">¿Por qué Consuelis?</span>
+    <h2 style="margin-top:12px">Comprometidas con <em style="font-style:italic;color:var(--gold)">tu bienestar</em></h2>
+    <div class="benefits-grid">
+      <div class="benefit-item">
+        <div class="benefit-icon">🚚</div>
+        <h3>Envío rápido</h3>
+        <p>Entrega en 2-3 días hábiles. Gratis en pedidos mayores a $50.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">↩️</div>
+        <h3>Devoluciones fáciles</h3>
+        <p>30 días para devolver sin preguntas. Tu satisfacción primero.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🔒</div>
+        <h3>Pago seguro</h3>
+        <p>SSL 256-bit. Aceptamos Visa, Mastercard, PayPal y más.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">💬</div>
+        <h3>Soporte humano</h3>
+        <p>Equipo disponible 7 días a la semana por chat, email y teléfono.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="label">Opiniones reales</span>
+      <h2 style="margin-top:12px">Clientas que nos <em style="font-style:italic;color:var(--primary)">aman</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"El Velvet Lip Rouge es el labial de mis sueños. Dura todo el día sin resecar los labios y los colores son absolutamente preciosos. Ya compré 4 tonos diferentes."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩</div>
+          <div>
+            <div class="author-name">Valentina Ruiz</div>
+            <div class="author-title">Cliente verificada</div>
+            <div class="author-verified">✓ Compra verificada</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"La Glow Serum Foundation es increíble. Cubre perfectamente sin sentir que tienes una máscara. Mi piel se ve naturalmente perfecta. ¡Totalmente recomendada!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩‍🦱</div>
+          <div>
+            <div class="author-name">Camila Torres</div>
+            <div class="author-title">MUA Profesional</div>
+            <div class="author-verified">✓ Compra verificada</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Llevo años buscando una paleta de sombras que no creé. La Nude Illusion es exactamente lo que necesitaba. Fácil de difuminar, pigmentada y elegante."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩‍🦰</div>
+          <div>
+            <div class="author-name">Isabella Mora</div>
+            <div class="author-title">Beauty Blogger</div>
+            <div class="author-verified">✓ Compra verificada</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED SINGLE PRODUCT (CTA Banner) -->
+<section style="background:linear-gradient(135deg,#1E1512 0%,#3D2B1F 100%);padding:80px 0;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
+      <div>
+        <span class="label" style="color:var(--gold)">Producto estrella</span>
+        <h2 style="color:white;margin:16px 0">Glass Skin Serum<br><em style="font-style:italic;color:var(--primary)">Luminosidad total</em></h2>
+        <p style="color:rgba(255,255,255,.65);margin-bottom:32px">
+          Nuestro serum más avanzado. Con ácido hialurónico, niacinamida y extracto de rosa para una piel radiante, hidratada y con efecto cristal duradero.
+        </p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <button class="btn btn-gold btn-lg" onclick="addToCart(7)">Agregar al carrito — $68</button>
+          <a href="product.html?id=7" class="btn btn-outline btn-lg" style="color:white;border-color:rgba(255,255,255,.3)">Ver detalles</a>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;align-items:center">
+        <div style="width:280px;height:320px;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+          <img src="https://images.unsplash.com/photo-1576426863848-c21f53c60b19?w=560&h=640&fit=crop&auto=format&q=80" alt="Glass Skin Serum" style="width:100%;height:100%;object-fit:cover">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM / UGC GRID -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:40px">
+      <span class="label">Comunidad Consuelis</span>
+      <h2 style="margin-top:12px">Nuestra comunidad <em style="font-style:italic;color:var(--primary)">nos inspira</em></h2>
+      <p style="max-width:480px;margin:12px auto 0">Comparte tu look con <strong>#Consuelis</strong> y aparece aquí.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px" id="instagram-grid"></div>
+    <div class="text-center" style="margin-top:28px">
+      <a href="#" class="btn btn-outline">Seguirnos en Instagram @consuelis</a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="container">
+    <span class="label" style="color:rgba(255,255,255,.7);margin-bottom:16px;display:block">Únete a nuestra comunidad</span>
+    <h2>Sé la primera en saber<br>de nuevos lanzamientos</h2>
+    <p>Recibe descuentos exclusivos, tutoriales y novedades directo en tu email.</p>
+    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+      <input type="email" class="newsletter-input" placeholder="tu@email.com" required>
+      <button type="submit" class="btn btn-dark">Suscribirme</button>
+    </form>
+    <p style="margin-top:16px;font-size:.78rem;color:rgba(255,255,255,.5)">Sin spam. Cancela cuando quieras.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Con<span style="color:var(--primary)">suelis</span></a>
+        <p>Maquillaje de alta calidad formulado con ingredientes naturales para realzar tu belleza única.</p>
+        <div class="footer-social">
+          <div class="social-btn">📷</div>
+          <div class="social-btn">🎵</div>
+          <div class="social-btn">📘</div>
+          <div class="social-btn">📌</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Tienda</h4>
+        <ul>
+          <li><a href="shop.html">Todos los productos</a></li>
+          <li><a href="shop.html?cat=lips">Labios</a></li>
+          <li><a href="shop.html?cat=eyes">Ojos</a></li>
+          <li><a href="shop.html?cat=face">Rostro</a></li>
+          <li><a href="shop.html?cat=skincare">Skincare</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ayuda</h4>
+        <ul>
+          <li><a href="#">Seguimiento de pedido</a></li>
+          <li><a href="#">Envíos y devoluciones</a></li>
+          <li><a href="#">Guía de tonos</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#">Nuestra historia</a></li>
+          <li><a href="#">Sustentabilidad</a></li>
+          <li><a href="#">Afiliados</a></li>
+          <li><a href="#">Prensa</a></li>
+          <li><a href="#">Trabaja con nosotras</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Consuelis. Todos los derechos reservados.</p>
+      <div class="footer-payments">
+        <span class="payment-badge">VISA</span>
+        <span class="payment-badge">MC</span>
+        <span class="payment-badge">PayPal</span>
+        <span class="payment-badge">Apple Pay</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer-header">
+    <h3>🛍️ Mi Carrito</h3>
+    <button class="cart-close-btn" onclick="closeCartDrawer()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-drawer-items"></div>
+  <div class="cart-footer">
+    <div class="cart-subtotal">
+      <span>Subtotal</span><strong id="cart-subtotal-val">$0.00</strong>
+    </div>
+    <div class="cart-subtotal">
+      <span>Envío</span><span style="color:var(--primary)">Calculado al pagar</span>
+    </div>
+    <div class="cart-total">
+      <span>Total</span><span id="cart-total-val">$0.00</span>
+    </div>
+    <a href="checkout.html" class="btn btn-primary cart-checkout-btn btn-lg" style="justify-content:center">
+      Ir al pago →
+    </a>
+    <a href="cart.html" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin-top:10px">
+      Ver carrito completo
+    </a>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  // Render 6 best sellers on home page
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('home-products');
+    const bests = PRODUCTS.filter(p => p.badge === 'Best Seller' || p.rating >= 4.8).slice(0,6);
+    grid.innerHTML = bests.map(p => `
+      <div class="product-card">
+        <div class="product-img">
+          ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : `<span class="emoji">${p.emoji}</span>`}
+          <div class="product-img-overlay">
+            <button class="product-overlay-btn" onclick="addToCart(${p.id})">+ Carrito</button>
+            <a href="product.html?id=${p.id}" class="product-overlay-btn">Ver</a>
+          </div>
+          <div class="product-tags">
+            ${p.badge ? `<span class="badge ${p.badge==='Sale'?'badge-gold':'badge-rose'}">${p.badge}</span>` : ''}
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">${p.brand}</div>
+          <div class="product-name"><a href="product.html?id=${p.id}">${p.name}</a></div>
+          <div class="product-rating">
+            <span class="stars">${'★'.repeat(Math.floor(p.rating))}</span>
+            <span class="rating-count">(${p.reviews})</span>
+          </div>
+          <div class="product-price">
+            <div>
+              <span class="price-current">$${p.price}</span>
+              ${p.orig ? `<span class="price-original">$${p.orig}</span>` : ''}
+            </div>
+            <button class="add-to-cart-btn" onclick="addToCart(${p.id})">+ Agregar</button>
+          </div>
+        </div>
+      </div>`).join('');
+  });
+
+  function handleNewsletter(e) {
+    e.preventDefault();
+    showToast('¡Suscripción exitosa! Revisa tu email 💌');
+    e.target.reset();
+  }
+
+  // Instagram UGC grid
+  document.addEventListener('DOMContentLoaded', () => {
+    const igGrid = document.getElementById('instagram-grid');
+    if (!igGrid) return;
+    const BASE_IG = 'https://images.unsplash.com/photo-';
+    const SZ = '?w=300&h=300&fit=crop&auto=format&q=75';
+    const igItems = [
+      '1596462502278-27bfdc403348','1512496015851-a90fb38ba796',
+      '1526413232644-8a40f03cc03b','1551218372-a8789b81b253',
+      '1487412947147-5cebf100ffc2','1571781926291-c477ebfd024b',
+      '1522335789203-aabd1fc54bc9','1576426863848-c21f53c60b19',
+      '1516975080664-ed2fc6a32937','1599687351724-dfa3c4ff81b1',
+      '1503236823255-94609f598e71','1596755389378-c31d21fd1273',
+    ];
+    igGrid.innerHTML = igItems.map(id => `
+      <div class="ig-cell" style="aspect-ratio:1;border-radius:var(--radius);
+        cursor:pointer;position:relative;overflow:hidden;transition:transform .2s ease">
+        <img src="${BASE_IG}${id}${SZ}" alt="Consuelis look" loading="lazy"
+          style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease">
+        <div class="ig-overlay" style="position:absolute;inset:0;background:rgba(0,0,0,0);
+          display:flex;align-items:center;justify-content:center;transition:background .2s ease">
+          <span style="color:white;font-size:.7rem;font-weight:600;opacity:0;transition:opacity .2s">❤️ Ver más</span>
+        </div>
+      </div>`).join('');
+
+    igGrid.querySelectorAll('.ig-cell').forEach(cell => {
+      const overlay = cell.querySelector('.ig-overlay');
+      const label = overlay.querySelector('span');
+      cell.addEventListener('mouseenter', () => {
+        cell.style.transform = 'scale(1.05)';
+        overlay.style.background = 'rgba(0,0,0,.3)';
+        label.style.opacity = '1';
+      });
+      cell.addEventListener('mouseleave', () => {
+        cell.style.transform = 'scale(1)';
+        overlay.style.background = 'rgba(0,0,0,0)';
+        label.style.opacity = '0';
+      });
+    });
+  });
+</script>
+</body>
+</html>

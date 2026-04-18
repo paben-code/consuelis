@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Consuelis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- MINIMAL NAV FOR CHECKOUT -->
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Con<span>suelis</span></a>
+      <div style="font-size:.82rem;color:var(--text-muted);display:flex;align-items:center;gap:8px">
+        <span style="color:var(--primary)">🔒</span> Pago seguro y cifrado
+      </div>
+      <a href="cart.html" style="font-size:.85rem;color:var(--text-muted)">← Volver al carrito</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="checkout-layout">
+
+    <!-- FORM COLUMN -->
+    <div class="checkout-form">
+
+      <!-- STEPS -->
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:36px;font-size:.82rem">
+        <span style="background:var(--border);color:var(--text-muted);width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700">1</span>
+        <a href="cart.html" style="color:var(--text-muted)">Carrito</a>
+        <div style="height:1px;background:var(--border);flex:1"></div>
+        <span style="background:var(--primary);color:white;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700">2</span>
+        <span style="font-weight:600;color:var(--dark)">Información</span>
+        <div style="height:1px;background:var(--border);flex:1"></div>
+        <span style="background:var(--border);color:var(--text-muted);width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700">3</span>
+        <span style="color:var(--text-muted)">Pago</span>
+      </div>
+
+      <form id="checkout-form" onsubmit="submitOrder(event)">
+
+        <!-- CONTACT INFO -->
+        <div class="checkout-section">
+          <h3>Información de contacto</h3>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="tu@email.com" required>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--text-muted);cursor:pointer">
+            <input type="checkbox" style="accent-color:var(--primary)" checked>
+            Quiero recibir novedades y ofertas exclusivas
+          </label>
+        </div>
+
+        <!-- SHIPPING -->
+        <div class="checkout-section">
+          <h3>Dirección de envío</h3>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Nombre</label>
+              <input type="text" class="form-input" placeholder="Ana" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Apellido</label>
+              <input type="text" class="form-input" placeholder="García" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dirección</label>
+            <input type="text" class="form-input" placeholder="Calle Principal 123" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Apartamento, suite, etc. (opcional)</label>
+            <input type="text" class="form-input" placeholder="Apt 4B">
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Ciudad</label>
+              <input type="text" class="form-input" placeholder="Ciudad de México" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Código Postal</label>
+              <input type="text" class="form-input" placeholder="06600" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">País</label>
+            <select class="form-input form-select">
+              <option>México</option>
+              <option>Colombia</option>
+              <option>Argentina</option>
+              <option>Chile</option>
+              <option>España</option>
+              <option>Estados Unidos</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Teléfono</label>
+            <input type="tel" class="form-input" placeholder="+52 55 1234 5678">
+          </div>
+        </div>
+
+        <!-- SHIPPING METHOD -->
+        <div class="checkout-section">
+          <h3>Método de envío</h3>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <label class="payment-option selected" style="cursor:pointer">
+              <input type="radio" name="shipping" value="standard" checked style="accent-color:var(--primary)">
+              <div style="flex:1">
+                <div style="font-weight:600;font-size:.9rem">Envío estándar</div>
+                <div style="font-size:.78rem;color:var(--text-muted)">5-7 días hábiles</div>
+              </div>
+              <span id="shipping-standard-price" style="font-weight:700">Gratis</span>
+            </label>
+            <label class="payment-option" style="cursor:pointer">
+              <input type="radio" name="shipping" value="express" style="accent-color:var(--primary)">
+              <div style="flex:1">
+                <div style="font-weight:600;font-size:.9rem">Envío express</div>
+                <div style="font-size:.78rem;color:var(--text-muted)">2-3 días hábiles</div>
+              </div>
+              <span style="font-weight:700">$9.99</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- PAYMENT -->
+        <div class="checkout-section">
+          <h3>Método de pago</h3>
+          <div class="payment-options" id="payment-options">
+            <label class="payment-option selected" style="cursor:pointer" onclick="selectPayment(this,'card')">
+              <input type="radio" name="payment" value="card" checked style="accent-color:var(--primary)">
+              <span style="font-size:1.2rem">💳</span>
+              <span style="font-weight:600;font-size:.9rem">Tarjeta de crédito / débito</span>
+            </label>
+            <label class="payment-option" style="cursor:pointer" onclick="selectPayment(this,'paypal')">
+              <input type="radio" name="payment" value="paypal" style="accent-color:var(--primary)">
+              <span style="font-size:1.2rem">🅿️</span>
+              <span style="font-weight:600;font-size:.9rem">PayPal</span>
+            </label>
+            <label class="payment-option" style="cursor:pointer" onclick="selectPayment(this,'apple')">
+              <input type="radio" name="payment" value="apple" style="accent-color:var(--primary)">
+              <span style="font-size:1.2rem">🍎</span>
+              <span style="font-weight:600;font-size:.9rem">Apple Pay</span>
+            </label>
+          </div>
+
+          <div id="card-form" style="margin-top:20px">
+            <div class="form-group">
+              <label class="form-label">Número de tarjeta</label>
+              <input type="text" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)">
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Fecha de expiración</label>
+                <input type="text" class="form-input" placeholder="MM/AA" maxlength="5">
+              </div>
+              <div class="form-group">
+                <label class="form-label">CVV</label>
+                <input type="text" class="form-input" placeholder="123" maxlength="4">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nombre en la tarjeta</label>
+              <input type="text" class="form-input" placeholder="Ana García">
+            </div>
+          </div>
+        </div>
+
+        <!-- BILLING -->
+        <div class="checkout-section">
+          <h3>Dirección de facturación</h3>
+          <label style="display:flex;align-items:center;gap:8px;font-size:.88rem;cursor:pointer;margin-bottom:16px">
+            <input type="checkbox" style="accent-color:var(--primary)" checked id="same-billing">
+            Igual que mi dirección de envío
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;font-size:1rem">
+          🔒 Confirmar pedido
+        </button>
+        <p style="text-align:center;font-size:.75rem;color:var(--text-muted);margin-top:12px">
+          Al confirmar aceptas nuestros <a href="#" style="color:var(--primary)">Términos y condiciones</a> y <a href="#" style="color:var(--primary)">Política de privacidad</a>.
+        </p>
+      </form>
+    </div>
+
+    <!-- ORDER SUMMARY COLUMN -->
+    <div class="checkout-order">
+      <h3 style="margin-bottom:20px">Resumen del pedido</h3>
+      <div id="checkout-items" style="margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:16px">
+        <!-- Populated by JS -->
+      </div>
+      <div id="checkout-totals">
+        <!-- Populated by JS -->
+      </div>
+      <div style="margin-top:20px;padding:14px;background:var(--primary-light);border-radius:var(--radius);font-size:.82rem">
+        <div style="color:var(--primary-dark);font-weight:600">✓ Tu pedido está protegido</div>
+        <div style="color:var(--primary-dark);margin-top:4px">Garantía de devolución de 30 días sin preguntas.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div id="success-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:none;align-items:center;justify-content:center">
+  <div style="background:white;padding:48px;border-radius:var(--radius-lg);text-align:center;max-width:440px;margin:24px;box-shadow:var(--shadow-lg)">
+    <div style="font-size:4rem;margin-bottom:16px">🎉</div>
+    <h2 style="margin-bottom:12px">¡Pedido confirmado!</h2>
+    <p style="margin-bottom:8px">Gracias por tu compra en <strong>Consuelis</strong>.</p>
+    <p style="margin-bottom:28px">Recibirás un email de confirmación con el número de seguimiento.</p>
+    <div style="background:var(--bg-soft);border-radius:var(--radius);padding:16px;margin-bottom:28px;font-size:.85rem">
+      <div style="font-weight:600;color:var(--dark);margin-bottom:4px">Número de pedido</div>
+      <div style="font-family:monospace;font-size:1rem;color:var(--primary)">#CNS-<span id="order-num"></span></div>
+    </div>
+    <a href="index.html" class="btn btn-primary btn-lg" style="width:100%;justify-content:center">Seguir explorando</a>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  function selectPayment(el, type) {
+    document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('card-form').style.display = type === 'card' ? 'block' : 'none';
+  }
+
+  function formatCard(input) {
+    let v = input.value.replace(/\D/g,'').substring(0,16);
+    input.value = v.replace(/(.{4})/g,'$1 ').trim();
+  }
+
+  function renderCheckoutOrder() {
+    const itemsEl = document.getElementById('checkout-items');
+    const totalsEl = document.getElementById('checkout-totals');
+    if (!itemsEl) return;
+
+    if (cart.length === 0) {
+      itemsEl.innerHTML = '<p style="color:var(--text-muted);font-size:.85rem">Tu carrito está vacío.</p>';
+      return;
+    }
+
+    itemsEl.innerHTML = cart.map(item => `
+      <div style="display:flex;gap:12px;margin-bottom:14px;align-items:center">
+        <div style="position:relative">
+          <div style="width:52px;height:52px;border-radius:var(--radius);background:var(--primary-light);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1.5rem">${item.img ? `<img src="${item.img}" alt="${item.name}" style="width:100%;height:100%;object-fit:cover">` : item.emoji}</div>
+          <span style="position:absolute;top:-6px;right:-6px;background:var(--text-muted);color:white;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700">${item.qty}</span>
+        </div>
+        <div style="flex:1;font-size:.85rem">
+          <div style="font-weight:600;color:var(--dark)">${item.name}</div>
+        </div>
+        <div style="font-weight:700;font-size:.9rem">$${(item.price*item.qty).toFixed(2)}</div>
+      </div>`).join('');
+
+    const sub = getCartSubtotal();
+    const shipping = sub >= 50 ? 0 : 5.99;
+    totalsEl.innerHTML = `
+      <div class="summary-row"><span>Subtotal</span><span>$${sub.toFixed(2)}</span></div>
+      <div class="summary-row"><span>Envío</span><span>${shipping===0?'<span style="color:var(--primary)">Gratis</span>':'$'+shipping.toFixed(2)}</span></div>
+      <div class="summary-total"><span>Total a pagar</span><span>$${(sub+shipping).toFixed(2)}</span></div>`;
+  }
+
+  function submitOrder(e) {
+    e.preventDefault();
+    const modal = document.getElementById('success-modal');
+    document.getElementById('order-num').textContent = Math.random().toString(36).substr(2,8).toUpperCase();
+    modal.style.display = 'flex';
+    cart = [];
+    saveCart();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderCheckoutOrder();
+    // Shipping option style
+    document.querySelectorAll('input[name="shipping"]').forEach(r => {
+      r.addEventListener('change', () => {
+        document.querySelectorAll('label.payment-option').forEach((l,i) => {
+          if (r.parentElement === l) l.classList.add('selected');
+          else if (r.parentElement !== l && l.querySelector('input[name="shipping"]')) l.classList.remove('selected');
+        });
+      });
+    });
+  });
+</script>
+</body>
+</html>

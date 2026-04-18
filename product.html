@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Producto — Consuelis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="announce-bar">
+  ✨ Envío gratis en pedidos mayores a <strong>$50</strong> · Código <strong>CONSUELIS15</strong> = 15% off
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Con<span>suelis</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="shop.html">Tienda</a></li>
+        <li><a href="shop.html?cat=lips">Labios</a></li>
+        <li><a href="shop.html?cat=eyes">Ojos</a></li>
+        <li><a href="shop.html?cat=face">Rostro</a></li>
+        <li><a href="shop.html?cat=skincare">Skincare</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-btn" onclick="openCartDrawer()">🛍️ Carrito<span class="cart-count">0</span></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div style="background:var(--bg-soft);padding:14px 0;border-bottom:1px solid var(--border)">
+  <div class="container">
+    <span style="font-size:.8rem;color:var(--text-muted)">
+      <a href="index.html" style="color:var(--text-muted)">Inicio</a> /
+      <a href="shop.html" style="color:var(--text-muted)">Tienda</a> /
+      <span id="breadcrumb-name" style="color:var(--primary)">Producto</span>
+    </span>
+  </div>
+</div>
+
+<div class="container">
+  <div class="product-detail-layout" id="product-detail">
+    <!-- Populated by JS -->
+    <div style="grid-column:1/-1;text-align:center;padding:80px 0;color:var(--text-muted)">Cargando producto...</div>
+  </div>
+</div>
+
+<!-- RELATED PRODUCTS -->
+<section style="background:var(--bg-soft);padding:64px 0">
+  <div class="container">
+    <div class="products-header">
+      <div>
+        <span class="label">Te puede interesar</span>
+        <h2 style="margin-top:8px">Productos relacionados</h2>
+      </div>
+      <a href="shop.html" class="btn btn-outline">Ver todos →</a>
+    </div>
+    <div class="products-grid products-grid-4" id="related-grid"></div>
+  </div>
+</section>
+
+<!-- REVIEWS SECTION -->
+<section style="padding:64px 0">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:start">
+      <div style="background:var(--bg-soft);border-radius:var(--radius-lg);padding:28px;text-align:center;border:1px solid var(--border)">
+        <div style="font-family:var(--font-serif);font-size:4rem;font-weight:700;color:var(--dark)">4.8</div>
+        <div style="color:var(--gold);font-size:1.3rem;margin:8px 0">★★★★★</div>
+        <div style="font-size:.85rem;color:var(--text-muted)">Basado en 312 reseñas</div>
+        <div style="margin-top:24px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:.82rem">
+            <span style="min-width:12px">5★</span>
+            <div style="flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden"><div style="height:100%;background:var(--gold);width:78%;border-radius:3px"></div></div>
+            <span style="color:var(--text-muted);min-width:30px">78%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:.82rem">
+            <span style="min-width:12px">4★</span>
+            <div style="flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden"><div style="height:100%;background:var(--gold);width:14%;border-radius:3px"></div></div>
+            <span style="color:var(--text-muted);min-width:30px">14%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:.82rem">
+            <span style="min-width:12px">3★</span>
+            <div style="flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden"><div style="height:100%;background:var(--gold);width:5%;border-radius:3px"></div></div>
+            <span style="color:var(--text-muted);min-width:30px">5%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:.82rem">
+            <span style="min-width:12px">2★</span>
+            <div style="flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden"><div style="height:100%;background:var(--gold);width:2%;border-radius:3px"></div></div>
+            <span style="color:var(--text-muted);min-width:30px">2%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:.82rem">
+            <span style="min-width:12px">1★</span>
+            <div style="flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden"><div style="height:100%;background:var(--gold);width:1%;border-radius:3px"></div></div>
+            <span style="color:var(--text-muted);min-width:30px">1%</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+          <h3>Reseñas verificadas</h3>
+          <button class="btn btn-outline btn-sm">Escribir reseña</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0" id="reviews-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Con<span style="color:var(--primary)">suelis</span></a>
+        <p>Maquillaje de alta calidad formulado con ingredientes naturales.</p>
+      </div>
+      <div class="footer-col"><h4>Tienda</h4><ul>
+        <li><a href="shop.html">Todos</a></li>
+        <li><a href="shop.html?cat=lips">Labios</a></li>
+        <li><a href="shop.html?cat=eyes">Ojos</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Ayuda</h4><ul>
+        <li><a href="#">Envíos</a></li>
+        <li><a href="#">Devoluciones</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Empresa</h4><ul>
+        <li><a href="#">Nuestra historia</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Consuelis.</p>
+      <div class="footer-payments">
+        <span class="payment-badge">VISA</span>
+        <span class="payment-badge">MC</span>
+        <span class="payment-badge">PayPal</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer-header">
+    <h3>🛍️ Mi Carrito</h3>
+    <button class="cart-close-btn" onclick="closeCartDrawer()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-drawer-items"></div>
+  <div class="cart-footer">
+    <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal-val">$0.00</strong></div>
+    <div class="cart-total"><span>Total</span><span id="cart-total-val">$0.00</span></div>
+    <a href="checkout.html" class="btn btn-primary cart-checkout-btn btn-lg" style="justify-content:center">Ir al pago →</a>
+    <a href="cart.html" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin-top:10px">Ver carrito completo</a>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  const REVIEWS = [
+    { name:'Valentina R.', avatar:'👩', rating:5, time:'hace 3 días', text:'Absolutamente obsesionada con este producto. El color es exactamente como en las fotos y dura todo el día sin necesidad de retoque.' },
+    { name:'Camila T.', avatar:'👩‍🦱', rating:5, time:'hace 1 semana', text:'Lo compré sin mucha expectativa y me sorprendió totalmente. Calidad de primera. Ya lo pedí dos veces más.' },
+    { name:'Sofía L.', avatar:'👩‍🦰', rating:4, time:'hace 2 semanas', text:'Muy buen producto, los colores son vibrantes y la fórmula es suave. Le daría 5 estrellas si el empaque fuera más resistente.' },
+    { name:'María G.', avatar:'🧑‍🦳', rating:5, time:'hace 3 semanas', text:'¡Increíble! Llevo años buscando algo así. La pigmentación es perfecta y el olor es delicioso. Sin duda el mejor de su categoría.' },
+  ];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(location.search);
+    const id = parseInt(params.get('id') || '1');
+    const product = PRODUCTS.find(p => p.id === id) || PRODUCTS[0];
+    document.getElementById('breadcrumb-name').textContent = product.name;
+    document.title = product.name + ' — Consuelis';
+
+    // Render reviews
+    const reviewsList = document.getElementById('reviews-list');
+    if (reviewsList) {
+      reviewsList.innerHTML = REVIEWS.map(r => `
+        <div style="padding:20px 0;border-bottom:1px solid var(--border)">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:.9rem">${r.avatar}</div>
+              <div>
+                <div style="font-weight:600;font-size:.88rem;color:var(--dark)">${r.name}</div>
+                <div style="font-size:.72rem;color:var(--primary)">✓ Compra verificada</div>
+              </div>
+            </div>
+            <span style="font-size:.75rem;color:var(--text-muted)">${r.time}</span>
+          </div>
+          <div style="color:var(--gold);font-size:.85rem;margin-bottom:8px">${'★'.repeat(r.rating)}</div>
+          <p style="font-size:.88rem;font-style:italic">"${r.text}"</p>
+        </div>`).join('');
+    }
+
+    renderProductDetail();
+
+    // Related
+    const related = PRODUCTS.filter(p => p.id !== id && p.cat === product.cat).slice(0,4);
+    const grid = document.getElementById('related-grid');
+    grid.innerHTML = related.map(p => `
+      <div class="product-card">
+        <div class="product-img">
+          ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : `<span class="emoji">${p.emoji}</span>`}
+          <div class="product-img-overlay">
+            <button class="product-overlay-btn" onclick="addToCart(${p.id})">+ Carrito</button>
+            <a href="product.html?id=${p.id}" class="product-overlay-btn">Ver</a>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">${p.brand}</div>
+          <div class="product-name"><a href="product.html?id=${p.id}">${p.name}</a></div>
+          <div class="product-rating">
+            <span class="stars">${'★'.repeat(Math.floor(p.rating))}</span>
+            <span class="rating-count">(${p.reviews})</span>
+          </div>
+          <div class="product-price">
+            <span class="price-current">$${p.price}</span>
+            <button class="add-to-cart-btn" onclick="addToCart(${p.id})">+ Agregar</button>
+          </div>
+        </div>
+      </div>`).join('') || '<p style="color:var(--text-muted)">No hay productos relacionados.</p>';
+  });
+</script>
+</body>
+</html>

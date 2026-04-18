@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito — Consuelis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="announce-bar">
+  ✨ Envío gratis en pedidos mayores a <strong>$50</strong> · Código <strong>CONSUELIS15</strong> = 15% off
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Con<span>suelis</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="shop.html">Tienda</a></li>
+        <li><a href="shop.html?cat=lips">Labios</a></li>
+        <li><a href="shop.html?cat=eyes">Ojos</a></li>
+        <li><a href="shop.html?cat=face">Rostro</a></li>
+        <li><a href="shop.html?cat=skincare">Skincare</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-btn" onclick="openCartDrawer()">🛍️ Carrito<span class="cart-count">0</span></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div style="background:var(--bg-soft);padding:40px 0;border-bottom:1px solid var(--border)">
+  <div class="container">
+    <span class="label">Tu carrito</span>
+    <h1 style="margin-top:8px;font-size:clamp(1.6rem,3vw,2.2rem)">Mi Carrito de Compras</h1>
+  </div>
+</div>
+
+<div class="container">
+  <div class="cart-page-layout">
+
+    <!-- ITEMS COLUMN -->
+    <div>
+      <!-- STEPS INDICATOR -->
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:32px;font-size:.82rem">
+        <span style="background:var(--primary);color:white;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700">1</span>
+        <span style="font-weight:600;color:var(--dark)">Carrito</span>
+        <div style="height:1px;background:var(--border);flex:1"></div>
+        <span style="background:var(--border);color:var(--text-muted);width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700">2</span>
+        <span style="color:var(--text-muted)">Información</span>
+        <div style="height:1px;background:var(--border);flex:1"></div>
+        <span style="background:var(--border);color:var(--text-muted);width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700">3</span>
+        <span style="color:var(--text-muted)">Pago</span>
+      </div>
+
+      <div id="cart-page-items">
+        <!-- Populated by JS -->
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:24px;flex-wrap:wrap;gap:12px">
+        <a href="shop.html" class="btn btn-outline">← Continuar comprando</a>
+        <button class="btn btn-outline btn-sm" style="color:#e05050;border-color:#e05050" onclick="if(confirm('¿Vaciar el carrito?')){cart=[];saveCart();showToast('Carrito vaciado')}">
+          🗑️ Vaciar carrito
+        </button>
+      </div>
+    </div>
+
+    <!-- SUMMARY COLUMN -->
+    <div class="order-summary">
+      <h3>Resumen del pedido</h3>
+
+      <!-- PROMO CODE -->
+      <div class="promo-input">
+        <input type="text" class="promo-field" placeholder="Código de descuento" id="promo-input">
+        <button class="btn btn-outline btn-sm" onclick="applyPromo()">Aplicar</button>
+      </div>
+      <div id="promo-msg" style="font-size:.78rem;margin-bottom:12px"></div>
+
+      <div id="cart-page-total">
+        <!-- Populated by JS -->
+      </div>
+
+      <div style="margin:20px 0;padding:16px;background:var(--primary-light);border-radius:var(--radius);font-size:.82rem">
+        <strong style="color:var(--primary-dark)">🚚 ¡Casi tienes envío gratis!</strong>
+        <p style="margin-top:4px;color:var(--primary-dark);font-size:.78rem">Agrega $<span id="free-ship-diff">50</span> más para obtener envío gratuito.</p>
+      </div>
+
+      <a href="checkout.html" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;margin-bottom:12px">
+        Proceder al pago →
+      </a>
+      <div style="text-align:center;font-size:.75rem;color:var(--text-muted)">
+        🔒 Pago seguro con cifrado SSL
+      </div>
+
+      <!-- PAYMENT ICONS -->
+      <div style="display:flex;gap:6px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+        <span class="payment-badge" style="background:var(--bg-soft);color:var(--text-muted)">VISA</span>
+        <span class="payment-badge" style="background:var(--bg-soft);color:var(--text-muted)">Mastercard</span>
+        <span class="payment-badge" style="background:var(--bg-soft);color:var(--text-muted)">PayPal</span>
+        <span class="payment-badge" style="background:var(--bg-soft);color:var(--text-muted)">Apple Pay</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- YOU MIGHT ALSO LIKE -->
+<section style="padding:64px 0;background:var(--bg-soft)">
+  <div class="container">
+    <div class="products-header">
+      <div>
+        <span class="label">Completa tu look</span>
+        <h2 style="margin-top:8px">También te puede gustar</h2>
+      </div>
+    </div>
+    <div class="products-grid products-grid-4" id="suggestion-grid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Con<span style="color:var(--primary)">suelis</span></a>
+        <p>Maquillaje de alta calidad formulado con ingredientes naturales.</p>
+      </div>
+      <div class="footer-col"><h4>Tienda</h4><ul>
+        <li><a href="shop.html">Todos</a></li>
+        <li><a href="shop.html?cat=lips">Labios</a></li>
+        <li><a href="shop.html?cat=eyes">Ojos</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Ayuda</h4><ul>
+        <li><a href="#">Envíos</a></li>
+        <li><a href="#">Devoluciones</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul>
+        <li><a href="#">Privacidad</a></li>
+        <li><a href="#">Términos</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Consuelis.</p>
+      <div class="footer-payments">
+        <span class="payment-badge">VISA</span>
+        <span class="payment-badge">MC</span>
+        <span class="payment-badge">PayPal</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer-header">
+    <h3>🛍️ Mi Carrito</h3>
+    <button class="cart-close-btn" onclick="closeCartDrawer()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-drawer-items"></div>
+  <div class="cart-footer">
+    <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal-val">$0.00</strong></div>
+    <div class="cart-total"><span>Total</span><span id="cart-total-val">$0.00</span></div>
+    <a href="checkout.html" class="btn btn-primary cart-checkout-btn btn-lg" style="justify-content:center">Ir al pago →</a>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  function applyPromo() {
+    const code = document.getElementById('promo-input').value.trim().toUpperCase();
+    const msg = document.getElementById('promo-msg');
+    if (code === 'CONSUELIS15') {
+      msg.innerHTML = '<span style="color:var(--primary)">✓ Código aplicado: 15% de descuento</span>';
+    } else if (code) {
+      msg.innerHTML = '<span style="color:#e05050">✕ Código no válido</span>';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Update free shipping diff
+    const sub = getCartSubtotal();
+    const diff = Math.max(0, 50 - sub).toFixed(2);
+    const diffEl = document.getElementById('free-ship-diff');
+    if (diffEl) diffEl.textContent = diff;
+    if (sub >= 50 && diffEl) diffEl.closest('div').innerHTML = '<strong style="color:var(--primary)">✓ ¡Envío gratis aplicado!</strong>';
+
+    // Suggestions
+    const cartIds = cart.map(i => i.productId);
+    const suggestions = PRODUCTS.filter(p => !cartIds.includes(p.id)).slice(0,4);
+    const grid = document.getElementById('suggestion-grid');
+    if (grid) {
+      grid.innerHTML = suggestions.map(p => `
+        <div class="product-card">
+          <div class="product-img">
+            ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : `<span class="emoji">${p.emoji}</span>`}
+            <div class="product-img-overlay">
+              <button class="product-overlay-btn" onclick="addToCart(${p.id})">+ Carrito</button>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">${p.brand}</div>
+            <div class="product-name"><a href="product.html?id=${p.id}">${p.name}</a></div>
+            <div class="product-price">
+              <span class="price-current">$${p.price}</span>
+              <button class="add-to-cart-btn" onclick="addToCart(${p.id})">+ Agregar</button>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+  });
+</script>
+</body>
+</html>
